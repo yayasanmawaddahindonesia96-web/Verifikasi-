@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verifikasi Berkas - Yayasan Mawaddah Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-cream: #faf7ef;
+      --bg-card: #fcfaf4;
+      --navy-primary: #173a7a;
+      --navy-dark: #102a5c;
+      --blue-emblem: #0066e6;
+      --gold-emblem: #f5d800;
+      --gold-line: #c9b583;
+      --text-dark: #162238;
+      --text-muted: #646973;
+      --green-badge: #1e874b;
+      --red-badge: #c82333;
+      --border-soft: #dfd6c3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ornamen Garis Geometris Latar Belakang */
+    .bg-ornament {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    /* Container Utama */
+    .app-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 24px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Header Logo Yayasan */
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 32px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .brand-header.compact {
+      margin-bottom: 20px;
+      transform: scale(0.88);
+    }
+
+    .emblem-svg {
+      width: 145px;
+      height: 145px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 10px rgba(0, 102, 230, 0.12));
+    }
+
+    .brand-title {
+      font-family: 'Lora', serif;
+      font-weight: 700;
+      font-size: 19px;
+      line-height: 1.25;
+      color: #0b53b8;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    /* Manajemen Halaman & Transisi */
+    .page-view {
+      width: 100%;
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .page-view.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Halaman 1: Form Input */
+    .page-heading {
+      font-family: 'Lora', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .gold-divider {
+      width: 180px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+      margin: 0 auto 32px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #2c3545;
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: #b59f6b;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .code-input {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      outline: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .code-input::placeholder {
+      color: #8c887e;
+      font-weight: 400;
+    }
+
+    .code-input:focus {
+      border-color: var(--navy-primary);
+      box-shadow: 0 0 0 3px rgba(23, 58, 122, 0.12);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px 20px;
+      background-color: var(--navy-primary);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(23, 58, 122, 0.24);
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--navy-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(23, 58, 122, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .error-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background-color: #fdecea;
+      border: 1px solid #f5c2c7;
+      color: var(--red-badge);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      display: none;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Overlay Transisi Pemindaian */
+    .transition-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(250, 247, 239, 0.94);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .transition-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .scanner-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid rgba(23, 58, 122, 0.15);
+      border-top-color: var(--navy-primary);
+      border-right-color: var(--gold-line);
+      animation: spin 0.85s linear infinite;
+      margin-bottom: 18px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .transition-text {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .transition-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Halaman 2: Hasil Verifikasi */
+    .result-status-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .verified-seal {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.4); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .result-title {
+      font-family: 'Lora', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .result-subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .detail-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid #d7ccb4;
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 8px 24px rgba(16, 42, 92, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .detail-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #e8e1d1;
+    }
+
+    .detail-item:first-child {
+      padding-top: 2px;
+    }
+
+    .detail-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .detail-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--green-badge);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 14px 20px;
+      background-color: rgba(255, 255, 255, 0.75);
+      color: var(--navy-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1.5px solid var(--navy-primary);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--navy-primary);
+      color: #ffffff;
+    }
+
+    /* Tombol Akses Mode Admin (Pojok Kanan Bawah) */
+    .admin-trigger {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: all 0.2s ease;
+    }
+
+    .admin-trigger:hover {
+      color: var(--navy-primary);
+      border-color: var(--navy-primary);
+      background: #ffffff;
+    }
+
+    /* Halaman 3: Mode Admin */
+    .admin-panel {
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .admin-header h2 {
+      font-family: 'Lora', serif;
+      font-size: 19px;
+      color: var(--navy-dark);
+    }
+
+    .btn-close-admin {
+      background: #f1f3f5;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .admin-form {
+      display: grid;
+      gap: 10px;
+      background: #f9f8f4;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #e6dec8;
+      margin-bottom: 16px;
+    }
+
+    .admin-form input, .admin-form select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #d5ccb8;
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .btn-add-code {
+      background: var(--green-badge);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .code-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    .code-list {
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .code-card-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fcfcfc;
+      font-size: 12.5px;
+    }
+
+    .code-card-info strong {
+      display: block;
+      color: var(--navy-primary);
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+
+    .code-card-info span {
+      color: var(--text-muted);
+      font-size: 11.5px;
+    }
+
+    .code-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      padding: 5px 8px;
+      border-radius: 5px;
+      border: none;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      background: #e7f0ff;
+      color: var(--navy-primary);
+    }
+
+    .btn-use {
+      background: #e6f4ea;
+      color: var(--green-badge);
+    }
+
+    .btn-del {
+      background: #fdecea;
+      color: var(--red-badge);
+    }
+
+    /* Modal PIN Admin */
+    .pin-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 42, 92, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .pin-modal.active {
+      display: flex;
+    }
+
+    .pin-box {
+      background: #fff;
+      padding: 24px;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+    }
+
+    .pin-box h3 {
+      font-family: 'Lora', serif;
+      margin-bottom: 6px;
+      color: var(--navy-dark);
+    }
+
+    .pin-box p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .pin-box input {
+      width: 100%;
+      padding: 10px;
+      text-align: center;
+      font-size: 18px;
+      letter-spacing: 6px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pin-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pin-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Latar Belakang Ornamen Garis Halus -->
+  <svg class="bg-ornament" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+    <g stroke="#d5c7a3" stroke-width="0.9" fill="none">
+      <circle cx="20" cy="20" r="95" stroke="#c3cbd9"/>
+      <circle cx="15" cy="15" r="78" stroke="#c3cbd9"/>
+      <line x1="0" y1="180" x2="180" y2="0"/>
+      <line x1="250" y1="0" x2="400" y2="150"/>
+      <line x1="355" y1="0" x2="355" y2="220"/>
+      <line x1="260" y1="65" x2="400" y2="65"/>
+      <circle cx="400" cy="40" r="85"/>
+      
+      <circle cx="385" cy="785" r="95" stroke="#c3cbd9"/>
+      <circle cx="390" cy="790" r="78" stroke="#c3cbd9"/>
+      <circle cx="15" cy="760" r="85"/>
+      <line x1="0" y1="630" x2="170" y2="800"/>
+      <line x1="45" y1="600" x2="45" y2="800"/>
+      <line x1="0" y1="735" x2="140" y2="735"/>
+    </g>
+  </svg>
+
+  <!-- Overlay Transisi Pemindaian -->
+  <div id="transitionOverlay" class="transition-overlay">
+    <div class="scanner-ring"></div>
+    <div class="transition-text">Memverifikasi Dokumen...</div>
+    <div class="transition-sub">Mencocokkan kode dengan database resmi</div>
+  </div>
+
+  <!-- Container Aplikasi Utama -->
+  <main class="app-container">
+    
+    <!-- Logo Yayasan Mawaddah Indonesia -->
+    <header id="brandHeader" class="brand-header">
+      <svg class="emblem-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bingkai Perisai Kuning & Biru -->
+        <path d="M110 12 C122 26, 145 26, 158 38 C168 35, 174 32, 178 28 C176 38, 172 46, 168 50 C182 64, 188 82, 202 92 C192 104, 192 124, 198 138 C186 146, 182 156, 186 166 C176 164, 168 164, 164 172 C154 186, 130 190, 110 206 C90 190, 66 186, 56 172 C52 164, 44 164, 34 166 C38 156, 34 146, 22 138 C28 124, 28 104, 18 92 C32 82, 38 64, 52 50 C48 46, 44 38, 42 28 C46 32, 52 35, 62 38 C75 26, 98 26, 110 12 Z" fill="#f5d800"/>
+        <path d="M110 18 C121 31, 142 31, 154 42 C163 39, 168 37, 172 34 C170 42, 166 49, 163 53 C176 66, 182 82, 194 92 C185 103, 185 122, 190 135 C180 142, 176 151, 179 160 C171 158, 163 158, 159 165 C150 178, 128 182, 110 197 C92 182, 70 178, 61 165 C57 158, 49 158, 41 160 C44 151, 40 142, 30 135 C35 122, 35 103, 26 92 C38 82, 44 66, 57 53 C54 49, 50 42, 48 34 C52 37, 57 39, 66 42 C78 31, 99 31, 110 18 Z" fill="#0066e6"/>
+        <path d="M110 24 C120 35, 139 35, 150 45 C163 57, 169 72, 180 82 C173 93, 173 111, 177 123 C168 130, 164 140, 166 149 C156 158, 130 165, 110 182 C90 165, 64 158, 54 149 C56 140, 52 130, 43 123 C47 111, 47 93, 40 82 C51 72, 57 57, 70 45 C81 35, 100 35, 110 24 Z" fill="none" stroke="#f5d800" stroke-width="2"/>
+
+        <!-- Bintang Atas -->
+        <polygon points="110,36 114,47 126,47 116,54 120,65 110,58 100,65 104,54 94,47 106,47" fill="#f5d800"/>
+
+        <!-- Kubah Masjid -->
+        <path d="M110 72 C122 84, 132 94, 130 107 C124 101, 117 98, 110 98 C103 98, 96 101, 90 107 C88 94, 98 84, 110 72 Z" fill="#f5d800"/>
+
+        <!-- Dua Cincin Saling Bertaut -->
+        <circle cx="101" cy="118" r="14" fill="none" stroke="#f5d800" stroke-width="4.5"/>
+        <circle cx="119" cy="118" r="14" fill="none" stroke="#f5d800" stroke-width="4.5"/>
+
+        <!-- Kitab / Al-Qur'an Terbuka -->
+        <path d="M74 147 C88 142, 102 145, 110 152 C118 145, 132 142, 146 147 L149 152 C134 147, 119 150, 110 157 C101 150, 86 147, 71 152 Z" fill="#f5d800"/>
+        <path d="M78 156 C90 152, 102 155, 110 161 C118 155, 130 152, 142 156 L144 160 C131 156, 119 159, 110 165 C101 159, 89 156, 76 160 Z" fill="#f5d800"/>
+        <polygon points="110,167 116,174 110,181 104,174" fill="#f5d800"/>
+
+        <!-- Padi Kiri -->
+        <g fill="#f5d800">
+          <path d="M74 144 C56 125, 55 95, 78 74" fill="none" stroke="#f5d800" stroke-width="2.5"/>
+          <ellipse cx="64" cy="132" rx="3.5" ry="7" transform="rotate(-40 64 132)"/>
+          <ellipse cx="58" cy="120" rx="3.5" ry="7" transform="rotate(-30 58 120)"/>
+          <ellipse cx="56" cy="107" rx="3.5" ry="7" transform="rotate(-15 56 107)"/>
+          <ellipse cx="59" cy="94" rx="3.5" ry="7" transform="rotate(5 59 94)"/>
+          <ellipse cx="66" cy="82" rx="3.5" ry="7" transform="rotate(25 66 82)"/>
+          <ellipse cx="76" cy="73" rx="3.5" ry="7" transform="rotate(40 76 73)"/>
+          <ellipse cx="72" cy="124" rx="3" ry="6" transform="rotate(15 72 124)"/>
+          <ellipse cx="68" cy="112" rx="3" ry="6" transform="rotate(25 68 112)"/>
+          <ellipse cx="69" cy="99" rx="3" ry="6" transform="rotate(35 69 99)"/>
+          <ellipse cx="74" cy="88" rx="3" ry="6" transform="rotate(45 74 88)"/>
+        </g>
+
+        <!-- Kapas Kanan -->
+        <g fill="#f5d800">
+          <path d="M146 144 C164 125, 165 95, 142 74" fill="none" stroke="#f5d800" stroke-width="2.5"/>
+          <circle cx="155" cy="131" r="5"/>
+          <circle cx="161" cy="118" r="5"/>
+          <circle cx="162" cy="104" r="5"/>
+          <circle cx="157" cy="90" r="5"/>
+          <circle cx="148" cy="79" r="5"/>
+          <circle cx="137" cy="72" r="4.5"/>
+        </g>
+      </svg>
+      <div class="brand-title">YAYASAN<br>MAWADDAH INDONESIA</div>
+    </header>
+
+    <!-- HALAMAN 1: INPUT KODE VERIFIKASI -->
+    <section id="pageInput" class="page-view active visible">
+      <h1 class="page-heading">Verifikasi Berkas</h1>
+      <div class="gold-divider"></div>
+
+      <form id="verifyForm">
+        <div class="form-group">
+          <label for="regCodeInput" class="form-label">Kode Registrasi</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <!-- Ikon Tiket / Voucher -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+                <path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
+              </svg>
+            </span>
+            <input 
+              type="text" 
+              id="regCodeInput" 
+              class="code-input" 
+              placeholder="Masukkan kode registrasi" 
+              autocomplete="off"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Verifikasi Berkas</button>
+
+        <div id="errorMessage" class="error-msg">
+          Kode registrasi tidak ditemukan dalam sistem. Periksa kembali kode Anda.
+        </div>
+      </form>
+    </section>
+
+    <!-- HALAMAN 2: HASIL VERIFIKASI -->
+    <section id="pageResult" class="page-view">
+      <div class="result-status-header">
+        <div class="verified-seal">
+          <!-- Ikon Segel Centang Hijau -->
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="#1e874b">
+            <path d="M12 2L14.8 3.6L18 3.3L19.4 6.2L22.2 7.8L21.7 11L23 14L20.8 16.3L20.6 19.5L17.5 20.4L15.4 22.8L12.3 21.8L9.2 22.8L7.1 20.4L4 19.5L3.8 16.3L1.6 14L2.9 11L2.4 7.8L5.2 6.2L6.6 3.3L9.8 3.6L12 2Z"/>
+            <path d="M9 12.2L11 14.2L15.3 9.9" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <h2 class="result-title">Berkas Terverifikasi Asli</h2>
+        <p class="result-subtitle">Dokumen resmi terdaftar dalam sistem</p>
+      </div>
+
+      <div class="detail-card">
+        <div class="detail-item">
+          <div class="detail-label">Nomor Registrasi</div>
+          <div class="detail-value" id="resCode">YMI-2026-08492</div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-label">Status Keaslian</div>
+          <div>
+            <span class="status-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M8.5 12.3L10.8 14.6L15.6 9.8" stroke="#1e874b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              ASLI &amp; TERDAFTAR
+            </span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-label">Jenis Dokumen</div>
+          <div class="detail-value" id="resDocType">Sertifikat Resmi Yayasan</div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-label">Tanggal Penerbitan</div>
+          <div class="detail-value" id="resDate">13 Desember 2026</div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-label">Instansi Penerbit</div>
+          <div class="detail-value" id="resIssuer">Yayasan Mawaddah Indonesia</div>
+        </div>
+      </div>
+
+      <button type="button" id="btnVerifyAnother" class="btn-outline">Verifikasi Berkas Lain</button>
+    </section>
+
+    <!-- HALAMAN 3: MODE ADMIN -->
+    <section id="pageAdmin" class="page-view">
+      <div class="admin-panel">
+        <div class="admin-header">
+          <h2>Mode Admin Kode</h2>
+          <button type="button" id="btnCloseAdmin" class="btn-close-admin">Kembali</button>
+        </div>
+
+        <!-- Form Tambah Kode Baru -->
+        <form id="adminAddForm" class="admin-form">
+          <input type="text" id="newCodeInput" placeholder="Kode Baru (cth: YMI-2026-99102)" required />
+          <input type="text" id="newDocTypeInput" placeholder="Jenis Dokumen (cth: Sertifikat Resmi Yayasan)" value="Sertifikat Resmi Yayasan" required />
+          <input type="text" id="newDateInput" placeholder="Tanggal Penerbitan (cth: 13 Desember 2026)" value="13 Desember 2026" required />
+          <button type="submit" class="btn-add-code">+ Tambah Kode ke Database</button>
+        </form>
+
+        <div class="code-list-header">
+          <span>Daftar Kode Terdaftar (<span id="codeCount">20</span>)</span>
+          <button type="button" id="btnResetDefault" class="btn-mini btn-del" title="Kembalikan ke 20 kode awal">Reset 20 Kode</button>
+        </div>
+
+        <div id="adminCodeList" class="code-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Tombol Buka Mode Admin -->
+  <button type="button" id="openAdminBtn" class="admin-trigger">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+    Mode Admin
+  </button>
+
+  <!-- Modal PIN Admin -->
+  <div id="pinModal" class="pin-modal">
+    <div class="pin-box">
+      <h3>Akses Admin</h3>
+      <p>Masukkan PIN Admin (Default: <strong>1234</strong>)</p>
+      <input type="password" id="adminPinInput" maxlength="6" placeholder="••••" />
+      <div class="pin-actions">
+        <button type="button" id="cancelPinBtn" style="background:#eee; color:#333;">Batal</button>
+        <button type="button" id="submitPinBtn" style="background:var(--navy-primary); color:#fff;">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 20 KODE UNIK & BERBEDA BAWAAN SISTEM
+    const DEFAULT_CODES = [
+      { code: "YMI-2026-08492", docType: "Sertifikat Resmi Yayasan", date: "13 Desember 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-14729", docType: "Sertifikat Resmi Yayasan", date: "10 Desember 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-29384", docType: "Surat Keterangan Terdaftar", date: "05 Desember 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-31058", docType: "Sertifikat Resmi Yayasan", date: "28 November 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-40917", docType: "Piagam Penghargaan Program", date: "21 November 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-47621", docType: "Sertifikat Resmi Yayasan", date: "15 November 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-52890", docType: "Surat Keputusan Pengurus", date: "09 November 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-58341", docType: "Sertifikat Resmi Yayasan", date: "02 November 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-61904", docType: "Sertifikat Bimbingan Keluarga", date: "25 Oktober 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-65273", docType: "Sertifikat Resmi Yayasan", date: "18 Oktober 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-70419", docType: "Surat Keterangan Keanggotaan", date: "11 Oktober 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-73865", docType: "Sertifikat Resmi Yayasan", date: "04 Oktober 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-78192", docType: "Sertifikat Pelatihan & Dakwah", date: "27 September 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-81506", docType: "Sertifikat Resmi Yayasan", date: "19 September 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-84930", docType: "Surat Mandat Kegiatan Sosial", date: "12 September 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-88247", docType: "Sertifikat Resmi Yayasan", date: "05 September 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-91603", docType: "Piagam Kemitraan Lembaga", date: "28 Agustus 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-94381", docType: "Sertifikat Resmi Yayasan", date: "20 Agustus 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-97054", docType: "Sertifikat Bimbingan Keluarga", date: "14 Agustus 2026", issuer: "Yayasan Mawaddah Indonesia" },
+      { code: "YMI-2026-99812", docType: "Sertifikat Resmi Yayasan", date: "07 Agustus 2026", issuer: "Yayasan Mawaddah Indonesia" }
+    ];
+
+    const STORAGE_KEY = "ymi_verified_codes_v1";
+    const ADMIN_PIN = "1234";
+
+    // Muat data dari localStorage atau gunakan 20 kode default
+    let codesDatabase = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...DEFAULT_CODES];
+
+    function saveDatabase() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(codesDatabase));
+    }
+
+    // Elemen DOM
+    const brandHeader = document.getElementById("brandHeader");
+    const pageInput = document.getElementById("pageInput");
+    const pageResult = document.getElementById("pageResult");
+    const pageAdmin = document.getElementById("pageAdmin");
+    const transitionOverlay = document.getElementById("transitionOverlay");
+
+    const verifyForm = document.getElementById("verifyForm");
+    const regCodeInput = document.getElementById("regCodeInput");
+    const errorMessage = document.getElementById("errorMessage");
+    const btnVerifyAnother = document.getElementById("btnVerifyAnother");
+
+    // Fungsi Perpindahan Halaman dengan Animasi Halus
+    function switchPage(targetPage, compactLogo = false) {
+      [pageInput, pageResult, pageAdmin].forEach(page => {
+        page.classList.remove("visible");
+        setTimeout(() => {
+          if (!page.classList.contains("visible")) {
+            page.classList.remove("active");
+          }
+        }, 300);
+      });
+
+      if (compactLogo) {
+        brandHeader.classList.add("compact");
+      } else {
+        brandHeader.classList.remove("compact");
+      }
+
+      setTimeout(() => {
+        targetPage.classList.add("active");
+        requestAnimationFrame(() => {
+          targetPage.classList.add("visible");
+        });
+      }, 310);
+    }
+
+    // Submit Verifikasi Berkas
+    verifyForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      errorMessage.style.display = "none";
+
+      const rawInput = regCodeInput.value.trim().toUpperCase();
+      if (!rawInput) return;
+
+      // Aktifkan transisi pemindaian
+      transitionOverlay.classList.add("active");
+
+      setTimeout(() => {
+        transitionOverlay.classList.remove("active");
+
+        const found = codesDatabase.find(item => item.code.toUpperCase() === rawInput);
+
+        if (found) {
+          document.getElementById("resCode").textContent = found.code;
+          document.getElementById("resDocType").textContent = found.docType;
+          document.getElementById("resDate").textContent = found.date;
+          document.getElementById("resIssuer").textContent = found.issuer;
+
+          switchPage(pageResult, true);
+        } else {
+          errorMessage.style.display = "block";
+        }
+      }, 1150); // Durasi transisi 1.15 detik
+    });
+
+    // Tombol Verifikasi Berkas Lain
+    btnVerifyAnother.addEventListener("click", function() {
+      regCodeInput.value = "";
+      errorMessage.style.display = "none";
+      switchPage(pageInput, false);
+    });
+
+    // ================= LOGIKA MODE ADMIN =================
+    const openAdminBtn = document.getElementById("openAdminBtn");
+    const pinModal = document.getElementById("pinModal");
+    const adminPinInput = document.getElementById("adminPinInput");
+    const cancelPinBtn = document.getElementById("cancelPinBtn");
+    const submitPinBtn = document.getElementById("submitPinBtn");
+    const btnCloseAdmin = document.getElementById("btnCloseAdmin");
+    const adminAddForm = document.getElementById("adminAddForm");
+    const adminCodeList = document.getElementById("adminCodeList");
+    const codeCount = document.getElementById("codeCount");
+    const btnResetDefault = document.getElementById("btnResetDefault");
+
+    openAdminBtn.addEventListener("click", () => {
+      adminPinInput.value = "";
+      pinModal.classList.add("active");
+      setTimeout(() => adminPinInput.focus(), 100);
+    });
+
+    cancelPinBtn.addEventListener("click", () => {
+      pinModal.classList.remove("active");
+    });
+
+    function checkAdminPin() {
+      if (adminPinInput.value === ADMIN_PIN) {
+        pinModal.classList.remove("active");
+        renderAdminCodes();
+        switchPage(pageAdmin, true);
+      } else {
+        alert("PIN Admin salah! (Default: 1234)");
+        adminPinInput.value = "";
+        adminPinInput.focus();
+      }
+    }
+
+    submitPinBtn.addEventListener("click", checkAdminPin);
+    adminPinInput.addEventListener("keyup", (e) => {
+      if (e.key === "Enter") checkAdminPin();
+    });
+
+    btnCloseAdmin.addEventListener("click", () => {
+      switchPage(pageInput, false);
+    });
+
+    // Render Daftar Kode di Mode Admin
+    function renderAdminCodes() {
+      codeCount.textContent = codesDatabase.length;
+      adminCodeList.innerHTML = "";
+
+      codesDatabase.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "code-card-item";
+        div.innerHTML = `
+          <div class="code-card-info">
+            <strong>${item.code}</strong>
+            <span>${item.docType} • ${item.date}</span>
+          </div>
+          <div class="code-actions">
+            <button type="button" class="btn-mini btn-copy" onclick="copyCode('${item.code}')">Salin</button>
+            <button type="button" class="btn-mini btn-use" onclick="testCode('${item.code}')">Cek</button>
+            <button type="button" class="btn-mini btn-del" onclick="deleteCode(${index})">Hapus</button>
+          </div>
+        `;
+        adminCodeList.appendChild(div);
+      });
+    }
+
+    // Tambah Kode Baru
+    adminAddForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = document.getElementById("newCodeInput").value.trim().toUpperCase();
+      const docType = document.getElementById("newDocTypeInput").value.trim();
+      const date = document.getElementById("newDateInput").value.trim();
+
+      if (codesDatabase.some(c => c.code.toUpperCase() === code)) {
+        alert("Kode tersebut sudah ada di database!");
+        return;
+      }
+
+      codesDatabase.unshift({
+        code,
+        docType,
+        date,
+        issuer: "Yayasan Mawaddah Indonesia"
+      });
+
+      saveDatabase();
+      renderAdminCodes();
+      document.getElementById("newCodeInput").value = "";
+    });
+
+    // Fungsi Aksi di List Admin
+    window.copyCode = function(code) {
+      navigator.clipboard.writeText(code);
+      alert("Kode " + code + " berhasil disalin!");
+    };
+
+    window.testCode = function(code) {
+      regCodeInput.value = code;
+      switchPage(pageInput, false);
+    };
+
+    window.deleteCode = function(index) {
+      if (confirm("Hapus kode " + codesDatabase[index].code + "?")) {
+        codesDatabase.splice(index, 1);
+        saveDatabase();
+        renderAdminCodes();
+      }
+    };
+
+    btnResetDefault.addEventListener("click", () => {
+      if (confirm("Kembalikan daftar ke 20 kode unik bawaan?")) {
+        codesDatabase = [...DEFAULT_CODES];
+        saveDatabase();
+        renderAdminCodes();
+      }
+    });
+  </script>
+</body>
+</html>
